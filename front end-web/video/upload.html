@@ -4,7 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Upload Video | Video Stream</title>
-    <style>
+</head>
+<body>
+    <header>
+        <h1>Video Stream</h1>
+        <input type="text" id="search" placeholder="Search Videos...">
+    </header>
+
+    <aside class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="history.html">History</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="Premium.html">Premium</a>
+        <a href="upload.html" class="active">Upload</a>
+    </aside>
+
+    <main>
+        <h1 class="page-title">Upload New Video</h1>
+        <div class="upload-card">
+            <div class="preview">
+                <video
+                    id="previewVideo"
+                    controls
+                    poster="https://via.placeholder.com/700x400?text=Video+Preview"
+                ></video>
+            </div>
+
+            <form id="uploadForm">
+                <div class="row">
+                    <label for="title">Video Title</label>
+                    <input type="text" id="title" placeholder="Enter video title" required>
+                </div>
+
+                <div class="row">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Write description..."></textarea>
+                </div>
+
+                <div class="row">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option>Education</option>
+                        <option>Technology</option>
+                        <option>Entertainment</option>
+                        <option>Music</option>
+                        <option>Gaming</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <label for="thumbnail">Thumbnail</label>
+                    <input type="file" id="thumbnail" accept="image/*">
+                </div>
+
+                <div class="row">
+                    <label for="video">Select Video</label>
+                    <input type="file" id="video" accept="video/*">
+                </div>
+
+                <div class="row">
+                    <label for="visibility">Visibility</label>
+                    <select id="visibility">
+                        <option>Public</option>
+                        <option>Private</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="uploadVideo()">Upload Video</button>
+            </form>
+
+            <div id="progressBox">
+                <div id="progressBar"></div>
+            </div>
+            <p id="status"></p>
+        </div>
+    </main>
+
+        <style>
         * {
             margin: 0;
             padding: 0;
@@ -183,83 +260,7 @@
             }
         }
     </style>
-</head>
-<body>
-    <header>
-        <h1>Video Stream</h1>
-        <input type="text" id="search" placeholder="Search Videos...">
-    </header>
-
-    <aside class="sidebar">
-        <a href="index.html">Home</a>
-        <a href="profile.html">Profile</a>
-        <a href="history.html">History</a>
-        <a href="downloads.html">Downloads</a>
-        <a href="Premium.html">Premium</a>
-        <a href="upload.html" class="active">Upload</a>
-    </aside>
-
-    <main>
-        <h1 class="page-title">Upload New Video</h1>
-        <div class="upload-card">
-            <div class="preview">
-                <video
-                    id="previewVideo"
-                    controls
-                    poster="https://via.placeholder.com/700x400?text=Video+Preview"
-                ></video>
-            </div>
-
-            <form id="uploadForm">
-                <div class="row">
-                    <label for="title">Video Title</label>
-                    <input type="text" id="title" placeholder="Enter video title" required>
-                </div>
-
-                <div class="row">
-                    <label for="description">Description</label>
-                    <textarea id="description" placeholder="Write description..."></textarea>
-                </div>
-
-                <div class="row">
-                    <label for="category">Category</label>
-                    <select id="category">
-                        <option>Education</option>
-                        <option>Technology</option>
-                        <option>Entertainment</option>
-                        <option>Music</option>
-                        <option>Gaming</option>
-                    </select>
-                </div>
-
-                <div class="row">
-                    <label for="thumbnail">Thumbnail</label>
-                    <input type="file" id="thumbnail" accept="image/*">
-                </div>
-
-                <div class="row">
-                    <label for="video">Select Video</label>
-                    <input type="file" id="video" accept="video/*">
-                </div>
-
-                <div class="row">
-                    <label for="visibility">Visibility</label>
-                    <select id="visibility">
-                        <option>Public</option>
-                        <option>Private</option>
-                    </select>
-                </div>
-
-                <button type="button" onclick="uploadVideo()">Upload Video</button>
-            </form>
-
-            <div id="progressBox">
-                <div id="progressBar"></div>
-            </div>
-            <p id="status"></p>
-        </div>
-    </main>
-
+    
     <script>
         const videoInput = document.getElementById("video");
         const preview = document.getElementById("previewVideo");

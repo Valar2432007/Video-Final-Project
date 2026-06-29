@@ -4,6 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
+</head>
+<body>
+    <div class="box">
+        <h1>Login</h1>
+        <input type="email" id="loginEmail" placeholder="Email">
+        <input type="password" id="loginPassword" placeholder="Password">
+        <button type="button" onclick="login()">Login</button>
+        <p id="loginMsg"></p>
+        <a href="register.html">Create Account</a>
+    </div>
+    
     <style>
         body {
             margin: 0;
@@ -44,17 +55,5 @@
             font-weight: bold;
         }
     </style>
-</head>
-<body>
-    <div class="box">
-        <h1>Login</h1>
-        <input type="email" id="loginEmail" placeholder="Email">
-        <input type="password" id="loginPassword" placeholder="Password">
-        <button type="button" onclick="login()">Login</button>
-        <p id="loginMsg"></p>
-        <a href="register.html">Create Account</a>
-    </div>
-
-    <script src="script.js"></script>
 </body>
 </html>

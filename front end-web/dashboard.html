@@ -4,6 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard</title>
+</head>
+<body>
+    <div class="box">
+        <h1>Welcome</h1>
+        <p id="userEmail"></p>
+        <button type="button" onclick="logout()">Logout</button>
+        <br><br>
+        <button type="button" onclick="goHome()">Home</button>
+    </div>
+
     <style>
         body {
             height: 100vh;
@@ -42,16 +52,7 @@
             color: rgb(84, 23, 23);
         }
     </style>
-</head>
-<body>
-    <div class="box">
-        <h1>Welcome</h1>
-        <p id="userEmail"></p>
-        <button type="button" onclick="logout()">Logout</button>
-        <br><br>
-        <button type="button" onclick="goHome()">Home</button>
-    </div>
-
+    
     <script>
         const user = localStorage.getItem("currentUser");
 

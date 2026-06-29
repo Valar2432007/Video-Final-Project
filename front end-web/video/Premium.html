@@ -4,6 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Premium | Video Stream</title>
+
+</head>
+<body>
+    <header>
+        <h1>Video Stream</h1>
+        <input type="text" id="search" placeholder="Search Videos...">
+    </header>
+
+    <aside class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="history.html">History</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="Premium.html" class="active">Premium</a>
+        <a href="upload.html">Upload</a>
+    </aside>
+
+    <main>
+        <h1 class="title">Premium</h1>
+        <div class="plans">
+            <div class="card">
+                <h2>Monthly</h2>
+                <div class="price">₹99</div>
+                <ul>
+                    <li>HD Streaming</li>
+                    <li>No Ads</li>
+                    <li>Unlimited Downloads</li>
+                </ul>
+                <button type="button" onclick="buy('Monthly')">Buy Now</button>
+            </div>
+
+            <div class="card popular">
+                <h2>3 Months</h2>
+                <div class="price">₹249</div>
+                <ul>
+                    <li>Full HD + 4K</li>
+                    <li>Premium Badge</li>
+                    <li>No Ads</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button type="button" onclick="buy('3 Months')">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <h2>1 Year</h2>
+                <div class="price">₹799</div>
+                <ul>
+                    <li>Unlimited Downloads</li>
+                    <li>Early Access</li>
+                    <li>Premium Creator Badge</li>
+                    <li>24/7 Support</li>
+                </ul>
+                <button type="button" onclick="buy('1 Year')">Buy Now</button>
+            </div>
+        </div>
+    </main>
+    
     <style>
         * {
             margin: 0;
@@ -140,61 +197,6 @@
             background: #8b3535;
         }
     </style>
-</head>
-<body>
-    <header>
-        <h1>Video Stream</h1>
-        <input type="text" id="search" placeholder="Search Videos...">
-    </header>
-
-    <aside class="sidebar">
-        <a href="index.html">Home</a>
-        <a href="profile.html">Profile</a>
-        <a href="history.html">History</a>
-        <a href="downloads.html">Downloads</a>
-        <a href="Premium.html" class="active">Premium</a>
-        <a href="upload.html">Upload</a>
-    </aside>
-
-    <main>
-        <h1 class="title">Premium</h1>
-        <div class="plans">
-            <div class="card">
-                <h2>Monthly</h2>
-                <div class="price">₹99</div>
-                <ul>
-                    <li>HD Streaming</li>
-                    <li>No Ads</li>
-                    <li>Unlimited Downloads</li>
-                </ul>
-                <button type="button" onclick="buy('Monthly')">Buy Now</button>
-            </div>
-
-            <div class="card popular">
-                <h2>3 Months</h2>
-                <div class="price">₹249</div>
-                <ul>
-                    <li>Full HD + 4K</li>
-                    <li>Premium Badge</li>
-                    <li>No Ads</li>
-                    <li>Priority Support</li>
-                </ul>
-                <button type="button" onclick="buy('3 Months')">Buy Now</button>
-            </div>
-
-            <div class="card">
-                <h2>1 Year</h2>
-                <div class="price">₹799</div>
-                <ul>
-                    <li>Unlimited Downloads</li>
-                    <li>Early Access</li>
-                    <li>Premium Creator Badge</li>
-                    <li>24/7 Support</li>
-                </ul>
-                <button type="button" onclick="buy('1 Year')">Buy Now</button>
-            </div>
-        </div>
-    </main>
 
     <script>
         function buy(plan) {

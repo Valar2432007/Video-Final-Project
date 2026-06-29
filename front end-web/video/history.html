@@ -4,189 +4,190 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Watch History</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
-
-        body {
-            background: #f6f2ee;
-            color: #1c1715;
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 70px;
-            background: #681a1a;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 25px;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        header h1 {
-            font-size: 26px;
-        }
-
-        #search {
-            width: 350px;
-            max-width: 100%;
-            padding: 10px 18px;
-            border: none;
-            border-radius: 25px;
-            outline: none;
-            font-size: 15px;
-        }
-
-        .sidebar {
-            position: fixed;
-            top: 70px;
-            left: 0;
-            width: 230px;
-            height: calc(100vh - 70px);
-            background: #fff;
-            border-right: 1px solid #ddd;
-            overflow-y: auto;
-        }
-
-        .sidebar a {
-            display: block;
-            padding: 16px 22px;
-            text-decoration: none;
-            color: #681a1a;
-            font-weight: bold;
-            font-size: 16px;
-            transition: 0.3s;
-        }
-
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #986b6b;
-            color: #fff;
-        }
-
-        main {
-            margin-left: 250px;
-            margin-top: 90px;
-            padding: 25px;
-        }
-
-        h2 {
-            margin-bottom: 25px;
-            color: #681a1a;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: #fff;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
-        }
-
-        .card img,
-        .card video {
-            width: 100%;
-            height: 180px;
-            background: #000;
-            object-fit: cover;
-        }
-
-        .card-body {
-            padding: 15px;
-        }
-
-        .card h3 {
-            color: #681a1a;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: #666;
-            font-size: 14px;
-        }
-
-        .watch {
-            width: 100%;
-            margin-top: 15px;
-            padding: 10px;
-            background: #681a1a;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .watch:hover {
-            background: #8b3535;
-        }
-    </style>
 </head>
-<body>
-    <header>
-        <h1>Video Stream</h1>
-        <input type="text" id="search" placeholder="Search videos...">
-    </header>
+    <body>
+        <header>
+            <h1>Video Stream</h1>
+            <input type="text" id="search" placeholder="Search videos...">
+        </header>
 
-    <aside class="sidebar">
-        <a href="index.html">Home</a>
-        <a href="profile.html">Profile</a>
-        <a href="history.html" class="active">History</a>
-        <a href="downloads.html">Downloads</a>
-        <a href="Premium.html">Premium</a>
-        <a href="upload.html">Upload</a>
-    </aside>
+        <aside class="sidebar">
+            <a href="index.html">Home</a>
+            <a href="profile.html">Profile</a>
+            <a href="history.html" class="active">History</a>
+            <a href="downloads.html">Downloads</a>
+            <a href="Premium.html">Premium</a>
+            <a href="upload.html">Upload</a>
+        </aside>
 
-    <main>
-        <h2>Watch History</h2>
-        <div class="video-grid" id="historyContainer"></div>
-    </main>
+        <main>
+            <h2>Watch History</h2>
+            <div class="video-grid" id="historyContainer"></div>
+        </main>
 
-    <script>
-        const historyVideos = JSON.parse(localStorage.getItem("history")) || [];
-        const container = document.getElementById("historyContainer");
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
 
-        if (historyVideos.length === 0) {
-            container.innerHTML = "<h3>No Watch History</h3>";
-        } else {
-            historyVideos.forEach(function (video) {
-                container.innerHTML += `
-                    <div class="card">
-                        ${
-                            video.thumbnail
-                                ? `<img src="${video.thumbnail}" alt="${video.title}">`
-                                : `<video src="${video.video || ""}" controls></video>`
-                        }
-                        <div class="card-body">
-                            <h3>${video.title}</h3>
-                            <p>${video.channel || "Video Stream"}</p>
-                            <p>${video.watchedAt || ""}</p>
-                            <button
-                                type="button"
-                                class="watch"
-                                onclick="location.href='watch.html?id=${video.id || video._id}'"
-                            >
-                                Watch Again
-                            </button>
+            body {
+                background: #f6f2ee;
+                color: #1c1715;
+            }
+
+            header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 70px;
+                background: #681a1a;
+                color: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0 25px;
+                z-index: 1000;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+
+            #search {
+                width: 350px;
+                max-width: 100%;
+                padding: 10px 18px;
+                border: none;
+                border-radius: 25px;
+                outline: none;
+                font-size: 15px;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 230px;
+                height: calc(100vh - 70px);
+                background: #fff;
+                border-right: 1px solid #ddd;
+                overflow-y: auto;
+            }
+
+            .sidebar a {
+                display: block;
+                padding: 16px 22px;
+                text-decoration: none;
+                color: #681a1a;
+                font-weight: bold;
+                font-size: 16px;
+                transition: 0.3s;
+            }
+
+            .sidebar a:hover,
+            .sidebar a.active {
+                background: #986b6b;
+                color: #fff;
+            }
+
+            main {
+                margin-left: 250px;
+                margin-top: 90px;
+                padding: 25px;
+            }
+
+            h2 {
+                margin-bottom: 25px;
+                color: #681a1a;
+            }
+
+            .video-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+
+            .card {
+                background: #fff;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+            }
+
+            .card img,
+            .card video {
+                width: 100%;
+                height: 180px;
+                background: #000;
+                object-fit: cover;
+            }
+
+            .card-body {
+                padding: 15px;
+            }
+
+            .card h3 {
+                color: #681a1a;
+                margin-bottom: 10px;
+            }
+
+            .card p {
+                color: #666;
+                font-size: 14px;
+            }
+
+            .watch {
+                width: 100%;
+                margin-top: 15px;
+                padding: 10px;
+                background: #681a1a;
+                color: white;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            .watch:hover {
+                background: #8b3535;
+            }
+        </style>
+
+        <script>
+            const historyVideos = JSON.parse(localStorage.getItem("history")) || [];
+            const container = document.getElementById("historyContainer");
+
+            if (historyVideos.length === 0) {
+                container.innerHTML = "<h3>No Watch History</h3>";
+            } else {
+                historyVideos.forEach(function (video) {
+                    container.innerHTML += `
+                        <div class="card">
+                            ${
+                                video.thumbnail
+                                    ? `<img src="${video.thumbnail}" alt="${video.title}">`
+                                    : `<video src="${video.video || ""}" controls></video>`
+                            }
+                            <div class="card-body">
+                                <h3>${video.title}</h3>
+                                <p>${video.channel || "Video Stream"}</p>
+                                <p>${video.watchedAt || ""}</p>
+                                <button
+                                    type="button"
+                                    class="watch"
+                                    onclick="location.href='watch.html?id=${video.id || video._id}'"
+                                >
+                                    Watch Again
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                `;
-            });
-        }
-    </script>
-</body>
+                    `;
+                });
+            }
+        </script>
+    </body>
 </html>
