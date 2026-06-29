@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Video | Video Stream</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2ee;
+            color: #1c1715;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #681a1a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        #search {
+            width: 350px;
+            max-width: 100%;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 230px;
+            height: calc(100vh - 70px);
+            background: #fff;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px 22px;
+            text-decoration: none;
+            color: #681a1a;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #986b6b;
+            color: #fff;
+        }
+
+        main {
+            margin-left: 250px;
+            margin-top: 90px;
+            padding: 30px;
+        }
+
+        .page-title {
+            color: #681a1a;
+            margin-bottom: 25px;
+        }
+
+        .upload-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .preview video {
+            width: 100%;
+            height: 350px;
+            background: #000;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .row {
+            margin-bottom: 20px;
+        }
+
+        .row label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #681a1a;
+        }
+
+        .row input,
+        .row textarea,
+        .row select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #681a1a;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #8b3535;
+        }
+
+        #progressBox {
+            width: 100%;
+            height: 12px;
+            margin-top: 20px;
+            background: #ddd;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: #681a1a;
+            transition: 0.3s;
+        }
+
+        #status {
+            margin-top: 15px;
+            color: #681a1a;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                display: none;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            #search {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Video Stream</h1>
+        <input type="text" id="search" placeholder="Search Videos...">
+    </header>
+
+    <aside class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="history.html">History</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="Premium.html">Premium</a>
+        <a href="upload.html" class="active">Upload</a>
+    </aside>
+
+    <main>
+        <h1 class="page-title">Upload New Video</h1>
+        <div class="upload-card">
+            <div class="preview">
+                <video
+                    id="previewVideo"
+                    controls
+                    poster="https://via.placeholder.com/700x400?text=Video+Preview"
+                ></video>
+            </div>
+
+            <form id="uploadForm">
+                <div class="row">
+                    <label for="title">Video Title</label>
+                    <input type="text" id="title" placeholder="Enter video title" required>
+                </div>
+
+                <div class="row">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Write description..."></textarea>
+                </div>
+
+                <div class="row">
+                    <label for="category">Category</label>
+                    <select id="category">
+                        <option>Education</option>
+                        <option>Technology</option>
+                        <option>Entertainment</option>
+                        <option>Music</option>
+                        <option>Gaming</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <label for="thumbnail">Thumbnail</label>
+                    <input type="file" id="thumbnail" accept="image/*">
+                </div>
+
+                <div class="row">
+                    <label for="video">Select Video</label>
+                    <input type="file" id="video" accept="video/*">
+                </div>
+
+                <div class="row">
+                    <label for="visibility">Visibility</label>
+                    <select id="visibility">
+                        <option>Public</option>
+                        <option>Private</option>
+                    </select>
+                </div>
+
+                <button type="button" onclick="uploadVideo()">Upload Video</button>
+            </form>
+
+            <div id="progressBox">
+                <div id="progressBar"></div>
+            </div>
+            <p id="status"></p>
+        </div>
+    </main>
+
+    <script>
+        const videoInput = document.getElementById("video");
+        const preview = document.getElementById("previewVideo");
+
+        videoInput.addEventListener("change", function () {
+            const file = this.files[0];
+
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+            }
+        });
+
+        async function uploadVideo() {
+            const title = document.getElementById("title").value.trim();
+            const description = document.getElementById("description").value.trim();
+            const category = document.getElementById("category").value;
+            const visibility = document.getElementById("visibility").value;
+            const videoFile = document.getElementById("video").files[0];
+            const thumbnailFile = document.getElementById("thumbnail").files[0];
+            const progressBar = document.getElementById("progressBar");
+            const status = document.getElementById("status");
+
+            if (title === "") {
+                alert("Enter video title.");
+                return;
+            }
+
+            if (!videoFile) {
+                alert("Select a video.");
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append("title", title);
+                formData.append("description", description);
+                formData.append("video", videoFile);
+
+                if (thumbnailFile) {
+                    formData.append("thumbnail", thumbnailFile);
+                }
+
+                progressBar.style.width = "40%";
+                status.innerHTML = "Uploading...";
+
+                const response = await fetch("http://localhost:5000/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error("Backend upload failed");
+                }
+
+                const result = await response.json();
+                const savedVideo = {
+                    ...result.video,
+                    category: category,
+                    visibility: visibility,
+                    video: "http://localhost:5000/uploads/" + result.video.filename,
+                    thumbnail: result.video.thumbnailFilename
+                        ? "http://localhost:5000/uploads/" + result.video.thumbnailFilename
+                        : "https://via.placeholder.com/400x220?text=" + encodeURIComponent(title),
+                    views: "0 Views",
+                    channel: "Video Stream"
+                };
+
+                saveVideoRecord(savedVideo);
+                progressBar.style.width = "100%";
+                status.innerHTML = "Video Uploaded Successfully";
+
+                setTimeout(function () {
+                    window.location.href = "index.html";
+                }, 1000);
+                return;
+            } catch (error) {
+                progressBar.style.width = "0%";
+                status.innerHTML = "Backend not running. Saving in browser...";
+            }
+
+            saveVideoInBrowser(title, description, category, visibility, videoFile, thumbnailFile);
+        }
+
+        function saveVideoRecord(savedVideo) {
+            let videos = JSON.parse(localStorage.getItem("videos")) || [];
+            videos = videos.filter(function (video) {
+                return String(video.id || video._id) !== String(savedVideo.id);
+            });
+            videos.unshift(savedVideo);
+            localStorage.setItem("videos", JSON.stringify(videos));
+        }
+
+        function saveVideoInBrowser(title, description, category, visibility, videoFile, thumbnailFile) {
+            const videoReader = new FileReader();
+
+            videoReader.onload = function (videoEvent) {
+                if (thumbnailFile) {
+                    const thumbReader = new FileReader();
+                    thumbReader.onload = function (thumbEvent) {
+                        saveLocalUpload(
+                            title,
+                            description,
+                            category,
+                            visibility,
+                            videoEvent.target.result,
+                            thumbEvent.target.result
+                        );
+                    };
+                    thumbReader.readAsDataURL(thumbnailFile);
+                } else {
+                    saveLocalUpload(
+                        title,
+                        description,
+                        category,
+                        visibility,
+                        videoEvent.target.result,
+                        "https://via.placeholder.com/400x220?text=" + encodeURIComponent(title)
+                    );
+                }
+            };
+
+            videoReader.readAsDataURL(videoFile);
+        }
+
+        function saveLocalUpload(title, description, category, visibility, videoData, thumbnailData) {
+            let progress = 0;
+            const progressBar = document.getElementById("progressBar");
+            const status = document.getElementById("status");
+
+            const timer = setInterval(function () {
+                progress += 5;
+                progressBar.style.width = progress + "%";
+                status.innerHTML = "Uploading... " + progress + "%";
+
+                if (progress >= 100) {
+                    clearInterval(timer);
+
+                    const videos = JSON.parse(localStorage.getItem("videos")) || [];
+                    videos.push({
+                        id: Date.now(),
+                        title: title,
+                        description: description,
+                        category: category,
+                        visibility: visibility,
+                        thumbnail: thumbnailData,
+                        video: videoData,
+                        views: "0 Views",
+                        channel: "Video Stream",
+                        likes: 0
+                    });
+
+                    localStorage.setItem("videos", JSON.stringify(videos));
+                    status.innerHTML = "Video Uploaded Successfully";
+
+                    setTimeout(function () {
+                        window.location.href = "index.html";
+                    }, 1500);
+                }
+            }, 100);
+        }
+    </script>
+</body>
+</html>

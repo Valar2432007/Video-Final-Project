@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium | Video Stream</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2ee;
+            color: #1c1715;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #681a1a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        #search {
+            width: 350px;
+            max-width: 100%;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 230px;
+            height: calc(100vh - 70px);
+            background: #fff;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px 22px;
+            text-decoration: none;
+            color: #681a1a;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #986b6b;
+            color: #fff;
+        }
+
+        main {
+            margin-left: 250px;
+            margin-top: 90px;
+            padding: 30px;
+        }
+
+        .title {
+            font-size: 35px;
+            color: #681a1a;
+            margin-bottom: 10px;
+        }
+
+        .plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card h2 {
+            margin-bottom: 15px;
+            color: #681a1a;
+        }
+
+        .price {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .card ul {
+            margin-bottom: 25px;
+            list-style: none;
+            text-align: left;
+        }
+
+        .card ul li {
+            padding: 8px 0;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 14px;
+            background: #681a1a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background: #8b3535;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Video Stream</h1>
+        <input type="text" id="search" placeholder="Search Videos...">
+    </header>
+
+    <aside class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="history.html">History</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="Premium.html" class="active">Premium</a>
+        <a href="upload.html">Upload</a>
+    </aside>
+
+    <main>
+        <h1 class="title">Premium</h1>
+        <div class="plans">
+            <div class="card">
+                <h2>Monthly</h2>
+                <div class="price">₹99</div>
+                <ul>
+                    <li>HD Streaming</li>
+                    <li>No Ads</li>
+                    <li>Unlimited Downloads</li>
+                </ul>
+                <button type="button" onclick="buy('Monthly')">Buy Now</button>
+            </div>
+
+            <div class="card popular">
+                <h2>3 Months</h2>
+                <div class="price">₹249</div>
+                <ul>
+                    <li>Full HD + 4K</li>
+                    <li>Premium Badge</li>
+                    <li>No Ads</li>
+                    <li>Priority Support</li>
+                </ul>
+                <button type="button" onclick="buy('3 Months')">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <h2>1 Year</h2>
+                <div class="price">₹799</div>
+                <ul>
+                    <li>Unlimited Downloads</li>
+                    <li>Early Access</li>
+                    <li>Premium Creator Badge</li>
+                    <li>24/7 Support</li>
+                </ul>
+                <button type="button" onclick="buy('1 Year')">Buy Now</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function buy(plan) {
+            localStorage.setItem("premium", "true");
+            localStorage.setItem("plan", plan);
+            alert("Premium Activated : " + plan);
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>

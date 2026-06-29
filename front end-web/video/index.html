@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Stream</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f6f2ee;
+            color: #1c1715;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #681a1a;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        #search {
+            width: 350px;
+            max-width: 100%;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 25px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 230px;
+            height: calc(100vh - 70px);
+            background: #fff;
+            border-right: 1px solid #ddd;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 16px 22px;
+            text-decoration: none;
+            color: #681a1a;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #986b6b;
+            color: #fff;
+        }
+
+        .main-content {
+            margin-left: 230px;
+            margin-top: 70px;
+            padding: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .card-thumbnail img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .play-badge {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.68);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            line-height: 1;
+        }
+
+        .card-thumbnail:hover .play-badge {
+            background: #681a1a;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .card button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #681a1a;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card button:hover {
+            background: #8c2d2d;
+        }
+
+        .loading,
+        .error-message,
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .error-message {
+            background: #e53935;
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #681a1a;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+        }
+
+        .empty-state a:hover {
+            background: #8c2d2d;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+            }
+
+            .sidebar a {
+                text-align: center;
+                padding: 18px 5px;
+                font-size: 13px;
+            }
+
+            .main-content {
+                margin-left: 70px;
+            }
+
+            header {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            #search {
+                width: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Video Stream</h1>
+        <input type="text" id="search" placeholder="Search videos..." onkeyup="searchVideo()">
+    </header>
+
+    <aside class="sidebar">
+        <a href="index.html" class="active">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="history.html">History</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="Premium.html">Premium</a>
+        <a href="upload.html">Upload</a>
+    </aside>
+
+    <div class="main-content">
+        <main class="container" id="videoContainer">
+            <div class="loading">Loading videos...</div>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = "http://localhost:5000";
+        let allVideos = [];
+
+        document.addEventListener("DOMContentLoaded", loadVideos);
+
+        async function loadVideos() {
+            const savedVideos = JSON.parse(localStorage.getItem("videos")) || [];
+
+            try {
+                const response = await fetch(API_URL + "/videos");
+                const backendVideos = response.ok ? await response.json() : [];
+
+                allVideos = mergeVideos(
+                    backendVideos.map(normalizeVideo),
+                    savedVideos.map(normalizeVideo)
+                );
+            } catch (error) {
+                allVideos = savedVideos.map(normalizeVideo);
+            }
+
+            displayVideos(allVideos);
+        }
+
+        function normalizeVideo(video) {
+            const id = String(video.id || video._id || Date.now());
+            const filename = video.filename || "";
+
+            return {
+                ...video,
+                id: id,
+                title: video.title || "Untitled Video",
+                description: video.description || "",
+                video: video.video || (filename ? API_URL + "/uploads/" + filename : ""),
+                thumbnail: getThumbnail(video),
+                views: video.views || "0 Views",
+                likes: Number(video.likes || 0)
+            };
+        }
+
+        function getThumbnail(video) {
+            if (video.thumbnail) {
+                return video.thumbnail;
+            }
+
+            if (video.thumbnailFilename) {
+                return API_URL + "/uploads/" + video.thumbnailFilename;
+            }
+
+            return "https://via.placeholder.com/400x220?text=" + encodeURIComponent(video.title || "Video");
+        }
+
+        function mergeVideos(primary, secondary) {
+            const map = new Map();
+
+            primary.concat(secondary).forEach(function (video) {
+                map.set(String(video.id), video);
+            });
+
+            return Array.from(map.values());
+        }
+
+        function displayVideos(videos) {
+            const container = document.getElementById("videoContainer");
+            container.innerHTML = "";
+
+            if (videos.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h2>No Videos Uploaded Yet</h2>
+                        <p>Upload your first video.</p>
+                        <a href="upload.html">Upload Video</a>
+                    </div>
+                `;
+                return;
+            }
+
+            videos.forEach(function (video) {
+                container.innerHTML += `
+                    <section class="card">
+                        <div class="card-thumbnail" onclick="watchVideo('${video.id}')">
+                            <img src="${video.thumbnail}" alt="${video.title}">
+                            <span class="play-badge">▶</span>
+                        </div>
+                        <div class="card-content">
+                            <h2>${video.title}</h2>
+                            <p>${video.description || ""}</p>
+                            <p>${video.views || "0 Views"}</p>
+                            <div class="card-actions">
+                                <button type="button" onclick="watchVideo('${video.id}')">Watch</button>
+                                <button type="button" onclick="likeVideo('${video.id}', this)">Like</button>
+                                <button type="button" onclick="downloadVideo('${video.id}')">Download</button>
+                                <button type="button" onclick="deleteVideo('${video.id}')">Delete</button>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            });
+        }
+
+        function watchVideo(id) {
+            window.location.href = "watch.html?id=" + id;
+        }
+
+        function likeVideo(id, button) {
+            const video = allVideos.find(function (item) {
+                return String(item.id) === String(id);
+            });
+
+            if (!video) {
+                return;
+            }
+
+            video.likes = Number(video.likes || 0) + 1;
+            button.innerHTML = "Liked";
+            saveLocalVideo(video);
+        }
+
+        function downloadVideo(id) {
+            const video = allVideos.find(function (item) {
+                return String(item.id) === String(id);
+            });
+
+            if (!video) {
+                return;
+            }
+
+            let downloads = JSON.parse(localStorage.getItem("downloads")) || [];
+            downloads = downloads.filter(function (item) {
+                return String(item.id || item._id) !== String(video.id);
+            });
+            downloads.unshift({
+                ...video,
+                downloadedAt: new Date().toLocaleString()
+            });
+
+            localStorage.setItem("downloads", JSON.stringify(downloads));
+            alert("Video saved to Downloads.");
+        }
+
+        async function deleteVideo(id) {
+            if (!confirm("Delete this video?")) {
+                return;
+            }
+
+            const video = allVideos.find(function (item) {
+                return String(item.id || item._id) === String(id);
+            });
+
+            if (!video) {
+                return;
+            }
+
+            if (video.filename) {
+                try {
+                    const response = await fetch(API_URL + "/videos/" + id, {
+                        method: "DELETE"
+                    });
+
+                    if (!response.ok && response.status !== 404) {
+                        alert("Video was not deleted from database. Please check backend.");
+                        return;
+                    }
+                } catch (error) {
+                    alert("Backend is not running. Video was not deleted from database.");
+                    return;
+                }
+            }
+
+            removeVideoFromPageAndStorage(id);
+            alert("Video deleted permanently.");
+        }
+
+        function removeVideoFromPageAndStorage(id) {
+            allVideos = allVideos.filter(function (video) {
+                return String(video.id || video._id) !== String(id);
+            });
+
+            removeSavedVideo("videos", id);
+            removeSavedVideo("downloads", id);
+            removeSavedVideo("history", id);
+            displayVideos(allVideos);
+        }
+
+        function removeSavedVideo(key, id) {
+            const videos = JSON.parse(localStorage.getItem(key)) || [];
+            const filtered = videos.filter(function (video) {
+                return String(video.id || video._id) !== String(id);
+            });
+            localStorage.setItem(key, JSON.stringify(filtered));
+        }
+
+        function saveLocalVideo(video) {
+            let videos = JSON.parse(localStorage.getItem("videos")) || [];
+            videos = videos.filter(function (item) {
+                return String(item.id || item._id) !== String(video.id);
+            });
+            videos.unshift(video);
+            localStorage.setItem("videos", JSON.stringify(videos));
+        }
+
+        function searchVideo() {
+            const input = document.getElementById("search").value.toLowerCase();
+            const filtered = allVideos.filter(function (video) {
+                return (
+                    video.title.toLowerCase().includes(input) ||
+                    (video.description || "").toLowerCase().includes(input)
+                );
+            });
+            displayVideos(filtered);
+        }
+    </script>
+</body>
+</html>
